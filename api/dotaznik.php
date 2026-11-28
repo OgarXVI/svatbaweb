@@ -4,6 +4,7 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 
 const MAIL_TO = 'jaroslapo6@seznam.cz';
+const MAIL_FROM = 'jdsquared@jdsquared.cz';
 
 function respond(int $status, array $body): void
 {
@@ -35,9 +36,6 @@ if (mb_strlen($jmeno) > 100 || mb_strlen($prijmeni) > 100 || mb_strlen($alergeny
     respond(422, ['ok' => false, 'error' => 'Některý údaj je příliš dlouhý.']);
 }
 
-$host = preg_replace('/[^a-z0-9.-]/i', '', (string)($_SERVER['HTTP_HOST'] ?? '')) ?: 'localhost';
-$host = preg_replace('/^www\./i', '', $host);
-
 $body = implode("\r\n", [
     'Jméno: ' . $jmeno,
     'Příjmení: ' . $prijmeni,
@@ -48,13 +46,15 @@ $body = implode("\r\n", [
 
 $subject = '=?UTF-8?B?' . base64_encode('Dotazník: ' . $jmeno . ' ' . $prijmeni) . '?=';
 $headers = implode("\r\n", [
-    'From: Svatební web <noreply@' . $host . '>',
+    'From: Svatební web <' . MAIL_FROM . '>',
+    'Reply-To: ' . MAIL_FROM,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
 ]);
 
-if (!mail(MAIL_TO, $subject, $body, $headers)) {
+// -f sets the envelope sender; Wedos only delivers when it is a mailbox on the hosted domain.
+if (!mail(MAIL_TO, $subject, $body, $headers, '-f' . MAIL_FROM)) {
     error_log('dotaznik.php: mail() failed');
     respond(500, ['ok' => false, 'error' => 'Odeslání se nezdařilo. Zkuste to prosím později.']);
 }
