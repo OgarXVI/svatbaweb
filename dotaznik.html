@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>Formulář — JD &amp; JC</title>
+  <title>Dotazník — JD &amp; JC</title>
   <link rel="stylesheet" href="src/styles/style.css" />
   <script src="src/scripts/theme.js"></script>
 </head>
@@ -53,7 +54,7 @@
           <li><a href="ostatni.html#svatebni-dary">Svatební dary</a></li>
           <li><a href="ostatni.html#dresscode">Dresscode</a></li>
           <li><a href="povidka/Povidka_rozhodovaci.html">Povídka</a></li>
-          <li><a aria-current="page" href="prihlaska.html">Formulář</a></li>
+          <li><a href="formular.html">Formulář</a></li>
           <li><a href="hra.html">Hra</a></li>
         </ul>
       </li>
@@ -61,15 +62,15 @@
   </nav>
 
   <main class="page">
-    <h1 class="visually-hidden">Formulář</h1>
+    <h1 class="visually-hidden">Dotazník</h1>
 
-    <section id="prihlaska" class="page__section">
-      <h2>Formulář</h2>
+    <section id="dotaznik" class="page__section">
+      <h2>Dotazník</h2>
       <div class="note">
-        <p>Prosím vyplňte zde své jméno a email a brzy Vás budeme kontaktovat.</p>
+        <p>Prosím vyplňte několik krátkých údajů, ať vše můžeme dobře připravit.</p>
       </div>
 
-      <form class="form" id="prihlaska-form" action="api/prihlaska.php" method="post" novalidate>
+      <form class="form" id="dotaznik-form" action="api/dotaznik.php" method="post" data-ajax novalidate>
         <div class="form__field">
           <label for="jmeno">Jméno</label>
           <input type="text" id="jmeno" name="jmeno" maxlength="100" autocomplete="given-name" required />
@@ -79,15 +80,32 @@
           <input type="text" id="prijmeni" name="prijmeni" maxlength="100" autocomplete="family-name" required />
         </div>
         <div class="form__field">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required />
+          <label for="alergeny">Alergeny</label>
+          <textarea id="alergeny" name="alergeny" rows="3" maxlength="1000"></textarea>
+        </div>
+        <div class="form__field form__field--check">
+          <label for="ubytovani">
+            <input type="checkbox" id="ubytovani" name="ubytovani" value="1" />
+            <span>Mám zájem o ubytování</span>
+          </label>
+        </div>
+        <div class="form__field form__field--check">
+          <label for="patek">
+            <input type="checkbox" id="patek" name="patek" value="1" />
+            <span>Jsem ochoten/ochotna přijet už v pátek (pokoje jsou k dispozici na dvě noci)</span>
+          </label>
         </div>
         <div class="form__field form__field--trap" aria-hidden="true">
           <label for="web">Web</label>
           <input type="text" id="web" name="web" tabindex="-1" autocomplete="off" />
         </div>
-        <button type="submit" class="button">Odeslat</button>
-        <p class="form__status" id="prihlaska-status" role="status" aria-live="polite"></p>
+        <div class="form__actions">
+          <button type="submit" class="button">Odeslat</button>
+          <span class="form__decline-slot">
+            <button type="button" class="button button--decline" id="dotaznik-odmitnout">Odmítnout</button>
+          </span>
+        </div>
+        <p class="form__status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -100,5 +118,6 @@
   <script src="src/scripts/nav.js" defer></script>
   <script src="src/scripts/reveal.js" defer></script>
   <script src="src/scripts/prihlaska.js" defer></script>
+  <script src="src/scripts/dotaznik.js" defer></script>
 </body>
 </html>

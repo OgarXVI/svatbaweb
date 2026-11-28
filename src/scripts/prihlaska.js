@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('prihlaska-form');
-  const status = document.getElementById('prihlaska-status');
+  const form = document.querySelector('form[data-ajax]');
+  const status = form && form.querySelector('.form__status');
 
   if (!form || !status) {
     return;

@@ -1206,6 +1206,55 @@ a.button,
   border-color: var(--accent-border);
 }
 
+.form__field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.form__field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent-border);
+}
+
+.form__field--check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0;
+  font-size: 1rem;
+  letter-spacing: normal;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.form__field--check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button--flee {
+  position: absolute;
+  z-index: 50;
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
 .form__field--trap {
   position: absolute;
   left: -10000px;

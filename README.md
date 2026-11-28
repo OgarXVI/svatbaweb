@@ -9,7 +9,7 @@ Wedding website for JD & JC — a static multi-page HTML/CSS site.
 - `hostina.html` — reception (place & time, accommodation, parking)
 - `harmonogram.html` — schedule
 - `ostatni.html` — other information
-- `prihlaska.html` — RSVP form
+- `formular.html` — RSVP form
 - `hra.html` — "Hraní s kočičkami" mini game (`src/scripts/hra.js` + `hra-draw.js`, canvas that adapts to screen size and orientation)
 
 ## Development
@@ -24,11 +24,15 @@ No dev server is required — open any `.html` file directly in a browser.
 
 ## RSVP form (PHP + MySQL)
 
-The "Formulář" page (`prihlaska.html`) posts to `api/prihlaska.php`, which inserts into the `prihlasky` table. Production needs PHP with PDO MySQL.
+The "Formulář" page (`formular.html`) posts to `api/prihlaska.php`, which inserts into the `prihlasky` table. Production needs PHP with PDO MySQL.
 
 1. In phpMyAdmin, create a database and run `api/schema.sql` in it.
 2. On the server, copy `api/config.sample.php` to `api/config.php` and fill in the DB credentials (`config.php` is git-ignored).
 3. Submit the form; rows appear in the `prihlasky` table.
+
+## Hidden questionnaire
+
+`dotaznik.html` is not linked from any menu (reachable only by URL, `noindex`). It posts to `api/dotaznik.php`, which e-mails the answers to the address in `MAIL_TO` using PHP `mail()` (available on Wedos). The sender is `noreply@<site domain>`. The "Odmítnout" button dodges the cursor (`src/scripts/dotaznik.js`) and does nothing.
 
 ## Game leaderboard
 
