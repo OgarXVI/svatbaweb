@@ -32,7 +32,7 @@ The "Formulář" page (`formular.html`) posts to `api/prihlaska.php`, which inse
 
 ## Hidden questionnaire
 
-`dotaznik.html` is not linked from any menu (reachable only by URL, `noindex`). It posts to `api/dotaznik.php`, which e-mails the answers to the address in `MAIL_TO` using PHP `mail()` (available on Wedos). The sender is `MAIL_FROM` (`jdsquared@jdsquared.cz`, a mailbox on the hosting), also used as the envelope sender. The "Odmítnout" button dodges the cursor (`src/scripts/dotaznik.js`) and does nothing.
+`dotaznik.html` is not linked from any menu (reachable only by URL, `noindex`). It posts to `api/dotaznik.php`, which stores the answers (name, surname, allergens, interest in accommodation, Friday arrival) in the `dotazniky` table, using the same `api/config.php` as the RSVP form. The table is created automatically on the first submission if it does not exist (its definition is also in `api/schema.sql`). The "Odmítnout" button dodges the cursor (`src/scripts/dotaznik.js`) and does nothing.
 
 ## Game leaderboard
 
